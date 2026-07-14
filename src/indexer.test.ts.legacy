@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { TestHelpers, createTestIndexer, type Account } from "generated";
+import { TestHelpers, createTestIndexer, type Account } from "envio";
 import "./handlers/ERC20.js";
 
 const { MockDb, ERC20, Addresses } = TestHelpers;

@@ -1,4 +1,4 @@
-import { ERC20, BigDecimal } from "generated";
+import { indexer, BigDecimal } from "envio";
 
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 // const HOUR = 3600;  // COMMENTED OUT: HourlySnapshot removed
@@ -74,7 +74,9 @@ async function trackUnique(
   return true;
 }
 
-ERC20.Transfer.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "ERC20", event: "Transfer" },
+  async ({ event, context }) => {
   const chainId = event.chainId;
   const token = event.srcAddress;
   const from = event.params.from;
@@ -464,4 +466,5 @@ ERC20.Transfer.handler(async ({ event, context }) => {
       });
     }
   }
-});
+}
+);
