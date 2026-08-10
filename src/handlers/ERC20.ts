@@ -18,7 +18,7 @@ const ROUND_BOUNDARIES = [
   10_000_000n * 1_000_000n, // 10M tokens
 ];
 
-function getAccountId(chainId: number, token: string, address: string): string {
+function getAccountId(token: string, address: string): string {
   return `${chainId}-${token}-${address}`;
 }
 

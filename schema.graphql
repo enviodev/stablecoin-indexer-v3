@@ -22,7 +22,6 @@
 
 type Account @index(fields: ["token", ["balance", "DESC"]]) {
   id: ID!                    # ${chainId}-${token}-${address}
-  chainId: Int!
   token: String!
   address: String! @index
   balance: BigInt!
@@ -36,9 +35,8 @@ type Account @index(fields: ["token", ["balance", "DESC"]]) {
   lastActiveTimestamp: Int!
 }
 
-type TokenSupply @index(fields: ["chainId", "token"]) {
+type TokenSupply @index(fields: ["token"]) {
   id: ID!                    # ${chainId}-${token}-supply
-  chainId: Int!
   token: String!
   totalSupply: BigInt!
   totalMinted: BigInt!
@@ -73,7 +71,6 @@ type TokenSupply @index(fields: ["chainId", "token"]) {
 
 type DailySnapshot @index(fields: ["token", ["dayId", "DESC"]]) {
   id: ID!                    # ${chainId}-${token}-${dayId}
-  chainId: Int!
   token: String!
   dayId: Int!
   dayStartTimestamp: Int!
@@ -128,7 +125,6 @@ type DailySnapshot @index(fields: ["token", ["dayId", "DESC"]]) {
 
 type AccountBalanceSnapshot @index(fields: ["account", "token", ["blockTimestamp", "DESC"]]) {
   id: ID!                    # ${chainId}-${token}-${address}-${blockNumber}-${logIndex}
-  chainId: Int!
   token: String!
   account: String!
   blockNumber: Int!
@@ -140,7 +136,6 @@ type AccountBalanceSnapshot @index(fields: ["account", "token", ["blockTimestamp
 
 type AccountDailyActivity @index(fields: ["account", "token", ["dayId", "DESC"]]) {
   id: ID!                    # ${chainId}-${token}-${address}-${dayId}
-  chainId: Int!
   token: String!
   account: String!
   dayId: Int!
