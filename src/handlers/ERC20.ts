@@ -18,7 +18,7 @@ const ROUND_BOUNDARIES = [
   10_000_000n * 1_000_000n, // 10M tokens
 ];
 
-function getAccountId(token: string, address: string): string {
+function getAccountId(chainId: number, token: string, address: string): string {
   return `${chainId}-${token}-${address}`;
 }
 
@@ -129,7 +129,6 @@ indexer.onEvent(
     } else {
       context.Account.set({
         id: senderId,
-        chainId,
         token,
         address: from,
         balance: newBalance,
@@ -148,7 +147,6 @@ indexer.onEvent(
     if (shouldSnapshot(oldBalance, newBalance)) {
       context.AccountBalanceSnapshot.set({
         id: `${chainId}-${token}-${from}-${blockNumber}-${event.logIndex}`,
-        chainId,
         token,
         account: from,
         blockNumber,
@@ -182,7 +180,6 @@ indexer.onEvent(
     } else {
       context.Account.set({
         id: receiverId,
-        chainId,
         token,
         address: to,
         balance: newBalance,
@@ -201,7 +198,6 @@ indexer.onEvent(
     if (shouldSnapshot(oldBalance, newBalance)) {
       context.AccountBalanceSnapshot.set({
         id: `${chainId}-${token}-${to}-${blockNumber}-${event.logIndex}`,
-        chainId,
         token,
         account: to,
         blockNumber,
@@ -239,7 +235,6 @@ indexer.onEvent(
     currentTotalSupply = mintVal - burnVal;
     context.TokenSupply.set({
       id: supplyId,
-      chainId,
       token,
       totalSupply: currentTotalSupply,
       totalMinted: mintVal,
@@ -331,7 +326,6 @@ indexer.onEvent(
   } else {
     context.DailySnapshot.set({
       id: dailyId,
-      chainId,
       token,
       dayId,
       dayStartTimestamp: dayId * DAY,
@@ -432,7 +426,6 @@ indexer.onEvent(
     } else {
       context.AccountDailyActivity.set({
         id: senderActivityId,
-        chainId,
         token,
         account: from,
         dayId,
@@ -456,7 +449,6 @@ indexer.onEvent(
     } else {
       context.AccountDailyActivity.set({
         id: receiverActivityId,
-        chainId,
         token,
         account: to,
         dayId,
